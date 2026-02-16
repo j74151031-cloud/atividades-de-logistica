@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Atividade de Logística</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #eef2f7;
+  text-align: center;
+  padding-top: 50px;
+}
+
+.container {
+  background: white;
+  width: 420px;
+  margin: auto;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+}
+
+input {
+  padding: 10px;
+  width: 70%;
+}
+
+button {
+  padding: 10px 15px;
+  background-color: #1f3c88;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+img {
+  width: 250px;
+  margin: 10px 0;
+  border-radius: 6px;
+}
+
+#imagemSurpresa {
+  display: none;
+  margin-top: 20px;
+}
+
+#loading {
+  display: none;
+  margin-top: 15px;
+}
+
+.barra {
+  width: 100%;
+  background-color: #ddd;
+  border-radius: 6px;
+}
+
+.progresso {
+  width: 0%;
+  height: 10px;
+  background-color: #1f3c88;
+  border-radius: 6px;
+  transition: width 2s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Atividade de Logística</h2>
+<p>Pesquise um conceito de logística para continuar a atividade:</p>
+
+<img src="imagem.jpg">
+
+<input type="text" placeholder="Pesquisar conceito de logística...">
+<button onclick="ativar()">Pesquisar</button>
+
+<div id="loading">
+  <p>Buscando resultados...</p>
+  <div class="barra">
+    <div class="progresso" id="progresso"></div>
+  </div>
+</div>
+
+<audio id="musica" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div id="imagemSurpresa">
+  <img src="imagemSurpresa.jpg">
+  <p><b>Resultado encontrado </b></p>
+</div>
+
+</div>
+
+<script>
+function ativar() {
+  document.getElementById("loading").style.display = "block";
+
+  // anima barra
+  document.getElementById("progresso").style.width = "100%";
+
+  setTimeout(function() {
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("imagemSurpresa").style.display = "block";
+    document.getElementById("musica").play();
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
